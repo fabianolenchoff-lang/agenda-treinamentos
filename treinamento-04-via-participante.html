@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento 04 - Via participante</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  .aviso {
+    text-align: center;
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #555;
+  }
+  .pagina {
+    max-width: 700px;
+    margin: 0 auto 10px;
+  }
+  .pagina + .pagina {
+    page-break-before: always;
+  }
+  .metade {
+    border: 1px solid #bfe6e8;
+    border-radius: 4px;
+    padding: 9mm;
+    height: 128mm;
+    overflow: hidden;
+  }
+  .metade + .metade {
+    margin-top: 6mm;
+    position: relative;
+  }
+  .corte {
+    text-align: center;
+    font-size: 10.5px;
+    color: #999;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+  .marca {
+    font-size: 12.5px;
+    color: #1f7a80;
+    font-weight: bold;
+  }
+  h1.titulo {
+    font-size: 15px;
+    margin: 2px 0 8px;
+    color: #1a1a1a;
+  }
+  .linha-nome {
+    display: flex;
+    gap: 24px;
+    font-size: 13.5px;
+    margin-bottom: 9px;
+  }
+  h2.subtitulo {
+    font-size: 14px;
+    color: #1f7a80;
+    margin: 0 0 5px;
+  }
+  ul.pontos {
+    margin: 0 0 8px;
+    padding-left: 18px;
+  }
+  ul.pontos li {
+    margin-bottom: 4px;
+  }
+  .cuidado {
+    background: #fbf6e8;
+    border-left: 3px solid #c9a227;
+    padding: 5px 8px;
+    font-size: 12.5px;
+    margin-bottom: 9px;
+  }
+  .campo {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .linha-escrita {
+    border-bottom: 1px solid #999;
+    height: 18px;
+    margin-top: 4px;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #1f7a80;
+    background: #1f7a80;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir, .aviso { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir estas folhas</button>
+  </div>
+  <p class="aviso">3 folhas, 2 vias por folha &mdash; 6 vias ao todo (5 para a equipe, 1 de reserva). Corte na linha pontilhada.</p>
+
+  <!-- Modelo de uma via (repetido 6 vezes abaixo) -->
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 18/01/2027</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ul class="pontos">
+        <li>A cor do ano: <b>Aqua Splash</b> (Pantone).</li>
+        <li class="tendencia"><b>Aquáticos:</b> "Leve, com sensação de banho tomado"</li>
+        <li class="tendencia"><b>Cítricos e verdes:</b> "Fresco, com cheiro de jardim"</li>
+        <li class="tendencia"><b>Doces sofisticados:</b> "Doce, mas sem enjoar"</li>
+        <li class="tendencia"><b>Especiarias frescas:</b> "Diferente e marcante"</li>
+      </ul>
+      <div class="cuidado">Cuidado: tendência é aposta do mercado, não certeza. Falamos em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.</div>
+      <div class="campo">Meu produto da semana: ____________________</div>
+      <div class="campo">Minha frase para apresentar:
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

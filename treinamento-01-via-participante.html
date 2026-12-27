@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento 01 - Via participante</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  .aviso {
+    text-align: center;
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #555;
+  }
+  .pagina {
+    max-width: 700px;
+    margin: 0 auto 10px;
+  }
+  .pagina + .pagina {
+    page-break-before: always;
+  }
+  .metade {
+    border: 1px solid #cdd9c8;
+    border-radius: 4px;
+    padding: 9mm;
+    height: 128mm;
+    overflow: hidden;
+  }
+  .metade + .metade {
+    margin-top: 6mm;
+    position: relative;
+  }
+  .corte {
+    text-align: center;
+    font-size: 10.5px;
+    color: #999;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+  .marca {
+    font-size: 12.5px;
+    color: #2f5d3a;
+    font-weight: bold;
+  }
+  h1.titulo {
+    font-size: 16px;
+    margin: 2px 0 8px;
+    color: #1a1a1a;
+  }
+  .linha-nome {
+    display: flex;
+    gap: 24px;
+    font-size: 13.5px;
+    margin-bottom: 9px;
+  }
+  h2.subtitulo {
+    font-size: 14px;
+    color: #2f5d3a;
+    margin: 0 0 5px;
+  }
+  ol.pontos {
+    margin: 0 0 8px;
+    padding-left: 18px;
+  }
+  ol.pontos li {
+    margin-bottom: 4px;
+  }
+  .lembrar {
+    background: #f3f7f1;
+    border-left: 3px solid #2f5d3a;
+    padding: 5px 8px;
+    font-size: 13.5px;
+    margin-bottom: 9px;
+  }
+  .compromisso {
+    font-size: 13.5px;
+  }
+  .linha-escrita {
+    border-bottom: 1px solid #999;
+    height: 20px;
+    margin-top: 5px;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #2f5d3a;
+    background: #2f5d3a;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir, .aviso { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir estas folhas</button>
+  </div>
+  <p class="aviso">3 folhas, 2 vias por folha &mdash; 6 vias ao todo (5 para a equipe, 1 de reserva). Corte na linha pontilhada.</p>
+
+  <!-- Modelo de uma via (repetido 6 vezes abaixo) -->
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <p class="corte">- - - - - - - - - - - - - &#9986; corte aqui - - - - - - - - - - - - -</p>
+
+    <div class="metade">
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1 class="titulo">Treinamento 01 &mdash; Atendimento que encanta e vende</h1>
+      <div class="linha-nome">
+        <span>Nome: ______________________________</span>
+        <span>Data: 28/12/2026</span>
+      </div>
+      <h2 class="subtitulo">O que vimos hoje:</h2>
+      <ol class="pontos">
+        <li><b>Receber bem:</b> sorrir, cumprimentar, olhar para o cliente e deixar o celular de lado.</li>
+        <li><b>Perguntar antes de oferecer:</b> "Prefere fragrâncias doces, frescas ou amadeiradas?" "É para você ou para presente?"</li>
+        <li><b>Não pressionar:</b> se ouvir "estou só olhando", responda "Claro! Fique à vontade. Se quiser conhecer algum produto, será um prazer apresentar."</li>
+        <li><b>Ouvir de verdade:</b> não interromper, mostrar que entendeu e indicar o que combina com o pedido.</li>
+      </ol>
+      <div class="lembrar">Para lembrar: quem pergunta melhor, indica melhor.</div>
+      <div class="compromisso">
+        Meu compromisso: "A partir de hoje, no meu atendimento, vou..."
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

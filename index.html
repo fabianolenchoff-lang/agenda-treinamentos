@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f5d3a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Agenda de Treinamentos</title>
+<style>
+  :root {
+    --verde: #2f5d3a;
+    --verde-claro: #f3f7f1;
+    --verde-borda: #cdd9c8;
+    --cinza: #878787;
+    --texto: #1a1a1a;
+    --texto-suave: #555;
+    --planejado: #378ADD;
+    --confirmado: #2f9e52;
+    --realizado: #878787;
+    --remarcado: #e07b1f;
+    --cancelado: #c0392b;
+    --pendente: #c9a227;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f4f4f2;
+    color: var(--texto);
+    font-size: 14px;
+  }
+  header.topo {
+    background: var(--verde);
+    color: #fff;
+    padding: 16px 18px;
+  }
+  header.topo .titulo {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  header.topo .subtitulo {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  @media (min-width: 700px) {
+    main { max-width: 900px; }
+    #area-futuros, #area-passados, #area-vitrines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    #area-futuros .rotulo-secao, #area-passados .rotulo-secao {
+      grid-column: 1 / -1;
+    }
+  }
+  .barra-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .barra-acoes button {
+    font-size: 15px;
+    font-family: inherit;
+    padding: 13px 18px;
+    min-height: 48px;
+    border-radius: 9px;
+    border: 1px solid var(--verde-borda);
+    background: #fff;
+    color: var(--verde);
+    cursor: pointer;
+  }
+  .barra-acoes button.primario {
+    background: var(--verde);
+    color: #fff;
+    border-color: var(--verde);
+  }
+  .rotulo-secao {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--verde);
+    letter-spacing: 0.5px;
+    margin: 4px 0 8px;
+  }
+  .cartao-destaque {
+    background: var(--verde);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    display: block;
+    min-height: 48px;
+  }
+  .cartao-destaque:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  .cartao-destaque .data {
+    font-size: 17px;
+    font-weight: bold;
+  }
+  .cartao-destaque .tipo {
+    font-size: 14px;
+    margin-top: 4px;
+    opacity: 0.95;
+  }
+  .cartao-destaque .extra {
+    font-size: 14px;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+  .cartao {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: block;
+    min-height: 48px;
+  }
+  .cartao:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+  }
+  .cartao .data {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto);
+  }
+  .cartao .tipo {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+  }
+  .cartao.passado {
+    background: #f1f1f1;
+  }
+  .pill-status {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 9px;
+    margin-top: 6px;
+  }
+  .cartao-destaque .pill-status {
+    background: rgba(255,255,255,0.25);
+  }
+  .sem-proximos {
+    font-size: 14px;
+    color: var(--texto-suave);
+    background: #fff;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .secao-vitrines {
+    color: #1f7a80;
+  }
+  .aviso-vitrines {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin: -4px 0 8px;
+  }
+  .cartao-vitrine {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+    border-left: 4px solid #85CED1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: block;
+    min-height: 48px;
+  }
+  .cartao-vitrine:focus-visible {
+    outline: 2px solid #1f7a80;
+    outline-offset: 2px;
+  }
+  .cartao-vitrine .semana-titulo {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto);
+  }
+  .cartao-vitrine .semana-periodo {
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
+  .cartao-vitrine .semana-tendencia {
+    font-size: 14px;
+    color: #1f7a80;
+    margin-top: 2px;
+  }
+  .badge-modelo {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+    margin-top: 4px;
+  }
+  .badge-cor { background: #3a9ba0; }
+  .badge-natureza { background: #6f5a2e; }
+
+  .fundo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 10;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .fundo-modal.aberto {
+    display: flex;
+  }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 24px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  @media (min-width: 560px) {
+    .fundo-modal { align-items: center; }
+    .modal { border-radius: 14px; max-height: 85vh; }
+  }
+  .modal .cabecalho-modal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .modal h2 {
+    font-size: 17px;
+    margin: 0;
+    color: var(--texto);
+  }
+  .modal .fechar {
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--texto-suave);
+    cursor: pointer;
+    padding: 8px 10px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .modal .linha-detalhe {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .modal .linha-detalhe span:first-child {
+    color: var(--texto-suave);
+  }
+  .modal .linha-detalhe span:last-child {
+    text-align: right;
+    font-weight: 500;
+  }
+  .modal .bloco-texto-detalhe {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .modal .bloco-texto-detalhe .rotulo-bloco {
+    color: var(--texto-suave);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .modal .materiais {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal .materiais a {
+    display: block;
+    background: var(--verde-claro);
+    border: 1px solid var(--verde-borda);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .modal .aviso-tema {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    background: #f7f7f7;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .modal .linha-editar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .modal .linha-editar span:first-child {
+    color: var(--texto-suave);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .modal .linha-editar input {
+    flex: 1;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 5px 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 0;
+  }
+  .modal .linha-editar button {
+    font-size: 14px;
+    font-family: inherit;
+    padding: 10px 14px;
+    min-height: 44px;
+    border: 1px solid #1f7a80;
+    background: #eaf7f7;
+    color: #1f7a80;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .modal .confirmacao-salvo {
+    font-size: 14px;
+    color: var(--verde);
+    margin: -2px 0 7px;
+    display: none;
+  }
+  .modal .acoes-modal {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .modal .acoes-modal button {
+    font-size: 15px;
+    font-family: inherit;
+    padding: 13px 18px;
+    min-height: 48px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid var(--verde-borda);
+    background: #fff;
+    color: var(--verde);
+  }
+  .modal .acoes-modal button.primario {
+    background: var(--verde);
+    color: #fff;
+    border-color: var(--verde);
+  }
+  .modal .acoes-modal button.perigo {
+    background: #fff;
+    color: var(--cancelado);
+    border-color: var(--cancelado);
+  }
+
+  form.form-encontro label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--texto-suave);
+    margin: 10px 0 3px;
+  }
+  form.form-encontro input[type="text"],
+  form.form-encontro input[type="date"],
+  form.form-encontro input[type="number"],
+  form.form-encontro select,
+  form.form-encontro textarea {
+    width: 100%;
+    font-size: 15px;
+    font-family: inherit;
+    padding: 11px 12px;
+    min-height: 44px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--texto);
+  }
+  form.form-encontro textarea {
+    min-height: 54px;
+    resize: vertical;
+  }
+  .erro-campo {
+    color: var(--cancelado);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .aviso-48h {
+    background: #fdf3e2;
+    border: 1px solid #f0d49a;
+    color: #8a6d1a;
+    font-size: 13.5px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  footer.rodape {
+    text-align: center;
+    font-size: 14px;
+    color: #999;
+    padding: 20px;
+  }
+
+  #area-impressao { display: none; }
+
+  @media print {
+    header.topo, .barra-acoes, main > #area-proximo, main > #area-futuros,
+    main > #area-passados, .rotulo-secao.secao-vitrines, .aviso-vitrines,
+    #area-vitrines, .fundo-modal, footer.rodape {
+      display: none !important;
+    }
+    #area-impressao { display: block !important; }
+    body { background: #fff; font-size: 11px; }
+    main { max-width: 100%; padding: 0; }
+  }
+  #area-impressao .titulo-impressao {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2f5d3a;
+    margin-bottom: 8px;
+  }
+  #area-impressao table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 11px;
+  }
+  #area-impressao th, #area-impressao td {
+    border: 1px solid #ccc;
+    padding: 4px 6px;
+    text-align: left;
+  }
+  #area-impressao th {
+    background: #eee;
+  }
+</style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="titulo">Agenda de Treinamentos</div>
+    <div class="subtitulo">Treinamento comercial da equipe</div>
+  </header>
+
+  <main>
+    <div class="barra-acoes">
+      <button class="primario" id="btn-novo-encontro">+ Novo encontro</button>
+      <button id="btn-imprimir">Imprimir cronograma</button>
+      <button id="btn-exportar">Exportar backup</button>
+      <button id="btn-importar">Importar backup</button>
+      <button id="btn-exportar-agenda">Exportar para agenda (.ics)</button>
+      <input type="file" id="arquivo-importar" accept="application/json" style="display:none;">
+    </div>
+
+    <div id="area-proximo"></div>
+    <div id="area-futuros"></div>
+    <div id="area-passados"></div>
+
+    <div class="rotulo-secao secao-vitrines">Vitrines</div>
+    <div class="aviso-vitrines">Trocas de vitrine, não são encontros de treinamento.</div>
+    <div id="area-vitrines"></div>
+  </main>
+
+  <footer class="rodape">Agenda de treinamentos</footer>
+
+  <div id="area-impressao">
+    <div class="titulo-impressao">Agenda de treinamentos</div>
+    <table id="tabela-impressao-encontros"></table>
+    <div class="titulo-impressao" style="font-size:14px;">Vitrines</div>
+    <table id="tabela-impressao-vitrines"></table>
+  </div>
+
+  <div class="fundo-modal" id="fundo-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="cabecalho-modal">
+        <h2 id="modal-titulo"></h2>
+        <button class="fechar" id="btn-fechar" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="modal-corpo"></div>
+    </div>
+  </div>
+
+<script>
+  var LIMITE_CONTRATO = '2027-03-09';
+
+  var ENCONTROS_PADRAO = [
+    {
+      id: 'e1', data: '2026-12-28', horario: 'A definir',
+      tipo: 'Treinamento de vendas',
+      tema: 'Treinamento 01 — Atendimento que encanta e vende',
+      objetivo: 'Ensinar a equipe a receber, compreender, orientar e conquistar o cliente sem pressioná-lo.',
+      duracaoTreinamento: '30 minutos', duracaoVisita: '2 horas',
+      participantes: 5, responsavel: 'Consultora',
+      materiaisTexto: '', observacoes: '', status: 'planejado',
+      arquivos: [
+        { nome: 'Via instrutora (PDF)', arquivo: 'treinamento-01-via-instrutora.pdf' },
+        { nome: 'Via participante (PDF)', arquivo: 'treinamento-01-via-participante.pdf' },
+        { nome: 'Relatório de visita em branco (PDF)', arquivo: 'relatorio-visita.pdf' }
+      ]
+    },
+    {
+      id: 'e2', data: '2027-01-04', horario: 'A definir',
+      tipo: 'Treinamento de vendas',
+      tema: 'Treinamento 02 — Equipe comprometida, cliente bem atendida',
+      objetivo: 'Fortalecer o compromisso da equipe e os combinados que garantem um atendimento consistente para a cliente.',
+      duracaoTreinamento: '30 minutos', duracaoVisita: '2 horas',
+      participantes: 5, responsavel: 'Consultora',
+      materiaisTexto: '', observacoes: '', status: 'planejado',
+      arquivos: [
+        { nome: 'Via instrutora (PDF)', arquivo: 'treinamento-02-via-instrutora.pdf' },
+        { nome: 'Via participante (PDF)', arquivo: 'treinamento-02-via-participante.pdf' },
+        { nome: 'Relatório de visita em branco (PDF)', arquivo: 'relatorio-visita.pdf' }
+      ]
+    },
+    {
+      id: 'e3', data: '2027-01-11', horario: 'A definir',
+      tipo: 'Treinamento de vendas',
+      tema: 'Treinamento 03 — Ticket médio: vender melhor, sem empurrar',
+      objetivo: 'Ensinar o conceito de ticket médio e como oferecer um produto complementar sem pressionar a cliente.',
+      duracaoTreinamento: '30 minutos', duracaoVisita: '2 horas',
+      participantes: 5, responsavel: 'Consultora',
+      materiaisTexto: '', observacoes: '', status: 'planejado',
+      arquivos: [
+        { nome: 'Via instrutora (PDF)', arquivo: 'treinamento-03-via-instrutora.pdf' },
+        { nome: 'Via participante (PDF)', arquivo: 'treinamento-03-via-participante.pdf' },
+        { nome: 'Relatório de visita em branco (PDF)', arquivo: 'relatorio-visita.pdf' }
+      ]
+    },
+    {
+      id: 'e4', data: '2027-01-18', horario: 'A definir',
+      tipo: 'Treinamento de vendas',
+      tema: 'Treinamento 04 — Aqua Splash: a cor e os aromas de 2027',
+      objetivo: 'Transformar tendência em conversa de venda, com os produtos que a loja já tem.',
+      duracaoTreinamento: '40 minutos', duracaoVisita: '2 horas',
+      participantes: 5, responsavel: 'Consultora',
+      materiaisTexto: '', observacoes: '', status: 'planejado',
+      arquivos: [
+        { nome: 'Via instrutora (PDF)', arquivo: 'treinamento-04-via-instrutora.pdf' },
+        { nome: 'Via participante (PDF)', arquivo: 'treinamento-04-via-participante.pdf' },
+        { nome: 'Vídeo de encerramento (YouTube)', arquivo: 'https://www.youtube.com/watch?v=ywkoptD-Wt0' },
+        { nome: 'Relatório de visita em branco (PDF)', arquivo: 'relatorio-visita.pdf' }
+      ]
+    }
+  ];
+
+  var VITRINES_PADRAO = [
+    { id: 's1', semana: 'Semana 1', periodo: '18 a 24/01/2027', modelo: 'COR', tendencia: 'Aquáticos — água e transparência' },
+    { id: 's2', semana: 'Semana 2', periodo: '25 a 31/01/2027', modelo: 'NATUREZA', tendencia: 'Cítricos e verdes' },
+    { id: 's3', semana: 'Semana 3', periodo: '01 a 07/02/2027', modelo: 'COR', tendencia: 'Doces sofisticados' },
+    { id: 's4', semana: 'Semana 4', periodo: '08 a 14/02/2027', modelo: 'NATUREZA', tendencia: 'Especiarias frescas' }
+  ];
+  var vitrines = VITRINES_PADRAO;
+
+  var STATUS_ROTULO = {
+    planejado: 'Planejado', confirmado: 'Confirmado', realizado: 'Realizado',
+    remarcado: 'Remarcado', cancelado: 'Cancelado'
+  };
+
+  var diasSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  function capitalizar(s) {
+    return s.replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+
+  var MAPA_ESCAPE = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function escapeHtml(valor) {
+    return String(valor == null ? '' : valor).replace(/[&<>"']/g, function (c) { return MAPA_ESCAPE[c]; });
+  }
+
+  function carregarEncontros() {
+    try {
+      var salvo = localStorage.getItem('fp-encontros');
+      if (salvo) return JSON.parse(salvo);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(ENCONTROS_PADRAO));
+  }
+
+  function salvarEncontros() {
+    localStorage.setItem('fp-encontros', JSON.stringify(encontros));
+  }
+
+  var encontros = carregarEncontros();
+
+  function paraData(iso) {
+    var p = iso.split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+
+  function formatarData(iso, comDiaSemana) {
+    var d = paraData(iso);
+    var dd = String(d.getDate()).padStart(2, '0');
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var aaaa = d.getFullYear();
+    var texto = dd + '/' + mm + '/' + aaaa;
+    if (comDiaSemana) {
+      texto += ' (' + diasSemana[d.getDay()] + ')';
+    }
+    return texto;
+  }
+
+  function formatarDataLonga(iso) {
+    var d = paraData(iso);
+    return capitalizar(diasSemana[d.getDay()]) +
+      ', ' + d.getDate() + ' de ' + meses[d.getMonth()] + ' de ' + d.getFullYear();
+  }
+
+  function hojeZerado() {
+    var h = new Date();
+    h.setHours(0, 0, 0, 0);
+    return h;
+  }
+
+  function horaParaMinutos(horario) {
+    var m = /^(\d{1,2})[:h](\d{2})?/.exec((horario || '').trim());
+    if (!m) return null;
+    var hh = parseInt(m[1], 10);
+    var mm = m[2] ? parseInt(m[2], 10) : 0;
+    if (isNaN(hh) || isNaN(mm)) return null;
+    return hh * 60 + mm;
+  }
+
+  function dataHoraEncontro(enc) {
+    var d = paraData(enc.data);
+    var minutos = horaParaMinutos(enc.horario);
+    if (minutos !== null) {
+      d.setMinutes(d.getMinutes() + minutos);
+    }
+    return d;
+  }
+
+  function statusInfo(enc) {
+    var hoje = hojeZerado();
+    if (enc.status === 'realizado') return { rotulo: 'Realizado', cor: 'var(--realizado)' };
+    if (enc.status === 'cancelado') return { rotulo: 'Cancelado', cor: 'var(--cancelado)' };
+    if (paraData(enc.data) < hoje) {
+      return { rotulo: 'Confirmar se foi realizado', cor: 'var(--pendente)' };
+    }
+    if (enc.status === 'remarcado') return { rotulo: 'Remarcado', cor: 'var(--remarcado)' };
+    if (enc.status === 'confirmado') return { rotulo: 'Confirmado', cor: 'var(--confirmado)' };
+    return { rotulo: 'Planejado', cor: 'var(--planejado)' };
+  }
+
+  function pillStatusHtml(enc) {
+    var info = statusInfo(enc);
+    return '<span class="pill-status" style="background:' + info.cor + ';">' + info.rotulo + '</span>';
+  }
+
+  function criarCartaoEncontro(enc, passado) {
+    var btn = document.createElement('button');
+    btn.className = 'cartao' + (passado ? ' passado' : '');
+    btn.innerHTML =
+      '<div class="data">' + formatarData(enc.data, true) + '</div>' +
+      '<div class="tipo">' + escapeHtml(enc.tema) + '</div>' +
+      pillStatusHtml(enc);
+    btn.addEventListener('click', function () { abrirDetalhe(enc); });
+    return btn;
+  }
+
+  function renderizar() {
+    var hoje = hojeZerado();
+    var ordenados = encontros.slice().sort(function (a, b) {
+      return paraData(a.data) - paraData(b.data);
+    });
+
+    var futuros = ordenados.filter(function (e) { return e.status !== 'realizado' && paraData(e.data) >= hoje; });
+    var passados = ordenados.filter(function (e) { return e.status === 'realizado' || paraData(e.data) < hoje; })
+      .sort(function (a, b) { return paraData(b.data) - paraData(a.data); });
+    var candidatos = futuros.filter(function (e) { return e.status !== 'cancelado'; });
+
+    var areaProximo = document.getElementById('area-proximo');
+    var areaFuturos = document.getElementById('area-futuros');
+    areaProximo.innerHTML = '';
+    areaFuturos.innerHTML = '';
+
+    if (candidatos.length > 0) {
+      var proximo = candidatos[0];
+      var restantes = futuros.filter(function (e) { return e.id !== proximo.id; });
+
+      var rotulo = document.createElement('div');
+      rotulo.className = 'rotulo-secao';
+      rotulo.textContent = 'Próximo encontro';
+      areaProximo.appendChild(rotulo);
+
+      var btnProximo = document.createElement('button');
+      btnProximo.className = 'cartao-destaque';
+      btnProximo.innerHTML =
+        '<div class="data">' + formatarData(proximo.data, true) + '</div>' +
+        '<div class="tipo">' + escapeHtml(proximo.tema) + '</div>' +
+        '<div class="extra">' + escapeHtml(proximo.participantes) + ' participantes &middot; horário ' + escapeHtml(String(proximo.horario).toLowerCase()) + '</div>' +
+        pillStatusHtml(proximo);
+      btnProximo.addEventListener('click', function () { abrirDetalhe(proximo); });
+      areaProximo.appendChild(btnProximo);
+
+      if (restantes.length > 0) {
+        var rotuloFuturos = document.createElement('div');
+        rotuloFuturos.className = 'rotulo-secao';
+        rotuloFuturos.textContent = 'Próximos encontros';
+        areaFuturos.appendChild(rotuloFuturos);
+        restantes.forEach(function (enc) {
+          areaFuturos.appendChild(criarCartaoEncontro(enc, false));
+        });
+      }
+    } else {
+      var todosRealizados = encontros.length > 0 && encontros.every(function (e) { return e.status === 'realizado'; });
+      var msg = document.createElement('div');
+      msg.className = 'sem-proximos';
+      msg.textContent = todosRealizados ? 'Todos os encontros programados foram realizados.' : 'Não há próximos encontros.';
+      areaProximo.appendChild(msg);
+    }
+
+    var areaPassados = document.getElementById('area-passados');
+    areaPassados.innerHTML = '';
+    if (passados.length > 0) {
+      var rotuloPassados = document.createElement('div');
+      rotuloPassados.className = 'rotulo-secao';
+      rotuloPassados.textContent = 'Já passaram';
+      areaPassados.appendChild(rotuloPassados);
+      passados.forEach(function (enc) {
+        areaPassados.appendChild(criarCartaoEncontro(enc, true));
+      });
+    }
+
+    renderizarImpressao();
+  }
+
+  function renderizarVitrines() {
+    var areaVitrines = document.getElementById('area-vitrines');
+    areaVitrines.innerHTML = '';
+    vitrines.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.className = 'cartao-vitrine';
+      var classeBadge = v.modelo === 'COR' ? 'badge-cor' : 'badge-natureza';
+      btn.innerHTML =
+        '<div class="semana-titulo">' + escapeHtml(v.semana) + '</div>' +
+        '<div class="semana-periodo">' + escapeHtml(v.periodo) + '</div>' +
+        '<div class="semana-tendencia">' + escapeHtml(v.tendencia) + '</div>' +
+        '<span class="badge-modelo ' + classeBadge + '">' + escapeHtml(v.modelo) + '</span>';
+      btn.addEventListener('click', function () { abrirDetalheVitrine(v); });
+      areaVitrines.appendChild(btn);
+    });
+    renderizarImpressao();
+  }
+
+  function responsavelVitrine(v) {
+    var salvo = localStorage.getItem('vitrine-resp-' + v.id);
+    return salvo || 'A definir';
+  }
+
+  function abrirDetalheVitrine(v) {
+    document.getElementById('modal-titulo').textContent = v.semana;
+    var corpo = document.getElementById('modal-corpo');
+
+    var linhas = [
+      ['Período', escapeHtml(v.periodo)],
+      ['Modelo', escapeHtml(v.modelo)],
+      ['Tendência', escapeHtml(v.tendencia)]
+    ];
+
+    var html = '';
+    linhas.forEach(function (l) {
+      html += '<div class="linha-detalhe"><span>' + l[0] + '</span><span>' + l[1] + '</span></div>';
+    });
+
+    html += '<div class="linha-editar">' +
+      '<span>Responsável</span>' +
+      '<input type="text" id="input-resp-vitrine" value="' + escapeHtml(responsavelVitrine(v)) + '">' +
+      '<button id="btn-salvar-resp">Salvar</button>' +
+      '</div>';
+    html += '<div class="confirmacao-salvo" id="confirmacao-resp">Responsável salvo.</div>';
+
+    html += '<div class="materiais">' +
+      '<a href="plano-vitrines.pdf" target="_blank" rel="noopener">Ver plano de vitrines (PDF)</a>' +
+      '</div>';
+
+    corpo.innerHTML = html;
+    document.getElementById('fundo-modal').classList.add('aberto');
+
+    document.getElementById('btn-salvar-resp').addEventListener('click', function () {
+      var valor = document.getElementById('input-resp-vitrine').value.trim() || 'A definir';
+      localStorage.setItem('vitrine-resp-' + v.id, valor);
+      var aviso = document.getElementById('confirmacao-resp');
+      aviso.style.display = 'block';
+      setTimeout(function () { aviso.style.display = 'none'; }, 2000);
+    });
+  }
+
+  function abrirDetalhe(enc) {
+    document.getElementById('modal-titulo').textContent = formatarData(enc.data, false);
+    var corpo = document.getElementById('modal-corpo');
+    var info = statusInfo(enc);
+
+    var linhas = [
+      ['Data', formatarDataLonga(enc.data)],
+      ['Horário', escapeHtml(enc.horario)],
+      ['Duração do treinamento', escapeHtml(enc.duracaoTreinamento)],
+      ['Duração da visita', escapeHtml(enc.duracaoVisita)],
+      ['Tipo de atividade', escapeHtml(enc.tipo)],
+      ['Tema', escapeHtml(enc.tema)],
+      ['Participantes', escapeHtml(enc.participantes)],
+      ['Responsável', escapeHtml(enc.responsavel)]
+    ];
+
+    var html = '<div class="linha-detalhe"><span>Status</span><span><span class="pill-status" style="background:' + info.cor + ';">' + info.rotulo + '</span></span></div>';
+    linhas.forEach(function (l) {
+      html += '<div class="linha-detalhe"><span>' + l[0] + '</span><span>' + l[1] + '</span></div>';
+    });
+
+    if (enc.objetivo) {
+      html += '<div class="bloco-texto-detalhe"><div class="rotulo-bloco">Objetivo</div><div>' + escapeHtml(enc.objetivo) + '</div></div>';
+    }
+    if (enc.materiaisTexto) {
+      html += '<div class="bloco-texto-detalhe"><div class="rotulo-bloco">Materiais</div><div>' + escapeHtml(enc.materiaisTexto) + '</div></div>';
+    }
+    if (enc.observacoes) {
+      html += '<div class="bloco-texto-detalhe"><div class="rotulo-bloco">Anotações</div><div>' + escapeHtml(enc.observacoes) + '</div></div>';
+    }
+
+    if (enc.arquivos && enc.arquivos.length > 0) {
+      html += '<div class="materiais">';
+      enc.arquivos.forEach(function (m) {
+        html += '<a href="' + escapeHtml(m.arquivo) + '" target="_blank" rel="noopener">' + escapeHtml(m.nome) + '</a>';
+      });
+      html += '</div>';
+    } else if (enc.tema === 'A definir') {
+      html += '<div class="aviso-tema">O tema deste encontro ainda será definido.</div>';
+    }
+
+    html += '<div class="acoes-modal">' +
+      '<button class="primario" id="btn-editar-encontro">Editar encontro</button>' +
+      '</div>';
+
+    corpo.innerHTML = html;
+    document.getElementById('fundo-modal').classList.add('aberto');
+
+    document.getElementById('btn-editar-encontro').addEventListener('click', function () {
+      abrirFormulario(enc);
+    });
+  }
+
+  function abrirFormulario(encOriginal) {
+    var novo = !encOriginal;
+    var enc = encOriginal ? JSON.parse(JSON.stringify(encOriginal)) : {
+      id: 'e' + Date.now(),
+      data: '', horario: 'A definir', tipo: '', tema: '', objetivo: '',
+      duracaoTreinamento: '30 minutos', duracaoVisita: '2 horas',
+      participantes: 5, responsavel: 'Consultora',
+      materiaisTexto: '', observacoes: '', status: 'planejado', arquivos: []
+    };
+
+    document.getElementById('modal-titulo').textContent = novo ? 'Novo encontro' : 'Editar encontro';
+    var corpo = document.getElementById('modal-corpo');
+
+    corpo.innerHTML =
+      '<form class="form-encontro" id="form-encontro">' +
+      '<label for="f-data">Data</label>' +
+      '<input type="date" id="f-data" value="' + escapeHtml(enc.data) + '" required>' +
+      '<div class="erro-campo" id="erro-data" style="display:none;"></div>' +
+      '<div class="aviso-48h" id="aviso-48h" style="display:none;"></div>' +
+      '<div class="aviso-48h" id="aviso-contrato" style="display:none;"></div>' +
+
+      '<label for="f-horario">Horário</label>' +
+      '<input type="text" id="f-horario" value="' + escapeHtml(enc.horario) + '">' +
+
+      '<label for="f-duracao-treinamento">Duração do treinamento</label>' +
+      '<input type="text" id="f-duracao-treinamento" value="' + escapeHtml(enc.duracaoTreinamento) + '">' +
+
+      '<label for="f-duracao-visita">Duração da visita</label>' +
+      '<input type="text" id="f-duracao-visita" value="' + escapeHtml(enc.duracaoVisita) + '">' +
+
+      '<label for="f-tipo">Tipo de atividade</label>' +
+      '<input type="text" id="f-tipo" value="' + escapeHtml(enc.tipo) + '">' +
+
+      '<label for="f-tema">Tema</label>' +
+      '<input type="text" id="f-tema" value="' + escapeHtml(enc.tema) + '">' +
+
+      '<label for="f-objetivo">Objetivo</label>' +
+      '<textarea id="f-objetivo">' + escapeHtml(enc.objetivo) + '</textarea>' +
+
+      '<label for="f-materiais">Materiais / o que levar</label>' +
+      '<textarea id="f-materiais">' + escapeHtml(enc.materiaisTexto) + '</textarea>' +
+
+      '<label for="f-participantes">Participantes</label>' +
+      '<input type="number" id="f-participantes" value="' + escapeHtml(enc.participantes) + '" min="1">' +
+
+      '<label for="f-responsavel">Responsável</label>' +
+      '<input type="text" id="f-responsavel" value="' + escapeHtml(enc.responsavel) + '">' +
+
+      '<label for="f-status">Status</label>' +
+      '<select id="f-status">' +
+        ['planejado', 'confirmado', 'realizado', 'remarcado', 'cancelado'].map(function (s) {
+          return '<option value="' + s + '"' + (enc.status === s ? ' selected' : '') + '>' + STATUS_ROTULO[s] + '</option>';
+        }).join('') +
+      '</select>' +
+
+      '<label for="f-observacoes">Anotações</label>' +
+      '<textarea id="f-observacoes">' + escapeHtml(enc.observacoes) + '</textarea>' +
+
+      '<div class="acoes-modal">' +
+      '<button type="submit" class="primario">Salvar</button>' +
+      '<button type="button" id="btn-cancelar-form">Cancelar</button>' +
+      (novo ? '' : '<button type="button" class="perigo" id="btn-excluir-encontro">Excluir encontro</button>') +
+      '</div>' +
+      '</form>';
+
+    document.getElementById('fundo-modal').classList.add('aberto');
+
+    function conferirLimiteContrato() {
+      var avisoContrato = document.getElementById('aviso-contrato');
+      var campoData = document.getElementById('f-data');
+      if (campoData.value && campoData.value > LIMITE_CONTRATO) {
+        avisoContrato.style.display = 'block';
+        avisoContrato.textContent = 'Atenção: essa data é depois do fim do contrato (09/03/2027).';
+      } else {
+        avisoContrato.style.display = 'none';
+      }
+    }
+    document.getElementById('f-data').addEventListener('change', conferirLimiteContrato);
+    conferirLimiteContrato();
+
+    if (!novo) {
+      document.getElementById('f-data').addEventListener('change', function () {
+        var avisoEl = document.getElementById('aviso-48h');
+        var novaData = this.value;
+        if (novaData && novaData !== encOriginal.data) {
+          var original = dataHoraEncontro(encOriginal);
+          var diffHoras = (original - new Date()) / 3600000;
+          if (diffHoras < 48) {
+            avisoEl.style.display = 'block';
+            avisoEl.textContent = 'Atenção: o encontro original é em menos de 48 horas (ou já passou). Avise a loja antes de remarcar.';
+          } else {
+            avisoEl.style.display = 'none';
+          }
+        } else {
+          avisoEl.style.display = 'none';
+        }
+      });
+    }
+
+    document.getElementById('btn-cancelar-form').addEventListener('click', function () {
+      if (novo) { fecharDetalhe(); } else { abrirDetalhe(encOriginal); }
+    });
+
+    if (!novo) {
+      document.getElementById('btn-excluir-encontro').addEventListener('click', function () {
+        var ok = confirm('Excluir o encontro de ' + formatarData(encOriginal.data, true) + '? Essa ação não pode ser desfeita.');
+        if (ok) {
+          encontros = encontros.filter(function (e) { return e.id !== encOriginal.id; });
+          salvarEncontros();
+          fecharDetalhe();
+          renderizar();
+        }
+      });
+    }
+
+    document.getElementById('form-encontro').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var dataValor = document.getElementById('f-data').value;
+      var erroEl = document.getElementById('erro-data');
+      erroEl.style.display = 'none';
+
+      if (!dataValor) {
+        erroEl.textContent = 'Informe a data do encontro.';
+        erroEl.style.display = 'block';
+        return;
+      }
+
+      var atualizado = {
+        id: enc.id,
+        data: dataValor,
+        horario: document.getElementById('f-horario').value.trim() || 'A definir',
+        duracaoTreinamento: document.getElementById('f-duracao-treinamento').value.trim(),
+        duracaoVisita: document.getElementById('f-duracao-visita').value.trim(),
+        tipo: document.getElementById('f-tipo').value.trim() || 'A definir',
+        tema: document.getElementById('f-tema').value.trim() || 'A definir',
+        objetivo: document.getElementById('f-objetivo').value.trim(),
+        materiaisTexto: document.getElementById('f-materiais').value.trim(),
+        participantes: parseInt(document.getElementById('f-participantes').value, 10) || 1,
+        responsavel: document.getElementById('f-responsavel').value.trim() || 'A definir',
+        status: document.getElementById('f-status').value,
+        observacoes: document.getElementById('f-observacoes').value.trim(),
+        arquivos: enc.arquivos || []
+      };
+
+      if (novo) {
+        encontros.push(atualizado);
+      } else {
+        encontros = encontros.map(function (e) { return e.id === atualizado.id ? atualizado : e; });
+      }
+      salvarEncontros();
+      renderizar();
+      fecharDetalhe();
+    });
+  }
+
+  function fecharDetalhe() {
+    document.getElementById('fundo-modal').classList.remove('aberto');
+  }
+
+  function renderizarImpressao() {
+    var tEnc = document.getElementById('tabela-impressao-encontros');
+    var linhasEnc = '<tr><th>Data</th><th>Tema</th><th>Horário</th><th>Responsável</th><th>Status</th></tr>';
+    encontros.slice().sort(function (a, b) { return paraData(a.data) - paraData(b.data); }).forEach(function (enc) {
+      linhasEnc += '<tr><td>' + formatarData(enc.data, true) + '</td><td>' + escapeHtml(enc.tema) + '</td><td>' + escapeHtml(enc.horario) +
+        '</td><td>' + escapeHtml(enc.responsavel) + '</td><td>' + statusInfo(enc).rotulo + '</td></tr>';
+    });
+    tEnc.innerHTML = linhasEnc;
+
+    var tVit = document.getElementById('tabela-impressao-vitrines');
+    var linhasVit = '<tr><th>Semana</th><th>Período</th><th>Modelo</th><th>Tendência</th><th>Responsável</th></tr>';
+    vitrines.forEach(function (v) {
+      linhasVit += '<tr><td>' + escapeHtml(v.semana) + '</td><td>' + escapeHtml(v.periodo) + '</td><td>' + escapeHtml(v.modelo) + '</td><td>' + escapeHtml(v.tendencia) +
+        '</td><td>' + escapeHtml(responsavelVitrine(v)) + '</td></tr>';
+    });
+    tVit.innerHTML = linhasVit;
+  }
+
+  document.getElementById('btn-novo-encontro').addEventListener('click', function () {
+    abrirFormulario(null);
+  });
+
+  document.getElementById('btn-imprimir').addEventListener('click', function () {
+    renderizarImpressao();
+    window.print();
+  });
+
+  document.getElementById('btn-exportar').addEventListener('click', function () {
+    var vitrinesResp = {};
+    vitrines.forEach(function (v) {
+      var salvo = localStorage.getItem('vitrine-resp-' + v.id);
+      if (salvo) vitrinesResp[v.id] = salvo;
+    });
+    var dados = {
+      versao: 1,
+      exportadoEm: new Date().toISOString(),
+      encontros: encontros,
+      vitrinesResponsaveis: vitrinesResp
+    };
+    var blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var hoje = new Date();
+    var nomeArquivo = 'backup-agenda-treinamentos-' + hoje.getFullYear() +
+      String(hoje.getMonth() + 1).padStart(2, '0') + String(hoje.getDate()).padStart(2, '0') + '.json';
+    a.href = url;
+    a.download = nomeArquivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  function icsEscape(texto) {
+    return String(texto || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  function duracaoVisitaParaMinutos(texto) {
+    var m = /(\d+[.,]?\d*)\s*(hora|horas|h|minuto|minutos|min)/i.exec(String(texto || ''));
+    if (!m) return 120;
+    var numero = parseFloat(m[1].replace(',', '.'));
+    if (isNaN(numero)) return 120;
+    var unidade = m[2].toLowerCase();
+    if (unidade.indexOf('h') === 0 || unidade.indexOf('hora') === 0) return Math.round(numero * 60);
+    return Math.round(numero);
+  }
+
+  function somarMinutos(data, minutos) {
+    var d = new Date(data.getTime());
+    d.setMinutes(d.getMinutes() + minutos);
+    return d;
+  }
+
+  function formatarDataIcsDia(d) {
+    return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  }
+
+  function formatarDataIcsHora(d) {
+    return formatarDataIcsDia(d) + 'T' + String(d.getHours()).padStart(2, '0') +
+      String(d.getMinutes()).padStart(2, '0') + '00';
+  }
+
+  document.getElementById('btn-exportar-agenda').addEventListener('click', function () {
+    var agora = new Date();
+    var carimbo = agora.getUTCFullYear() + String(agora.getUTCMonth() + 1).padStart(2, '0') +
+      String(agora.getUTCDate()).padStart(2, '0') + 'T' + String(agora.getUTCHours()).padStart(2, '0') +
+      String(agora.getUTCMinutes()).padStart(2, '0') + String(agora.getUTCSeconds()).padStart(2, '0') + 'Z';
+
+    var linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agenda de Treinamentos//PT', 'CALSCALE:GREGORIAN'];
+
+    encontros.filter(function (e) { return e.status !== 'cancelado'; }).forEach(function (enc) {
+      var inicioDia = paraData(enc.data);
+      var minutosHora = horaParaMinutos(enc.horario);
+      linhas.push('BEGIN:VEVENT');
+      linhas.push('UID:' + enc.id + '@agenda-treinamentos.local');
+      linhas.push('DTSTAMP:' + carimbo);
+      if (minutosHora === null) {
+        var fimDia = new Date(inicioDia.getTime());
+        fimDia.setDate(fimDia.getDate() + 1);
+        linhas.push('DTSTART;VALUE=DATE:' + formatarDataIcsDia(inicioDia));
+        linhas.push('DTEND;VALUE=DATE:' + formatarDataIcsDia(fimDia));
+      } else {
+        var inicio = somarMinutos(inicioDia, minutosHora);
+        var duracaoMin = duracaoVisitaParaMinutos(enc.duracaoVisita);
+        var fim = somarMinutos(inicio, duracaoMin);
+        linhas.push('DTSTART:' + formatarDataIcsHora(inicio));
+        linhas.push('DTEND:' + formatarDataIcsHora(fim));
+      }
+      linhas.push('SUMMARY:' + icsEscape(enc.tema));
+      linhas.push('END:VEVENT');
+    });
+
+    linhas.push('END:VCALENDAR');
+
+    var blob = new Blob([linhas.join('\r\n')], { type: 'text/calendar' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'agenda-treinamentos.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('btn-importar').addEventListener('click', function () {
+    document.getElementById('arquivo-importar').click();
+  });
+
+  document.getElementById('arquivo-importar').addEventListener('change', function (ev) {
+    var arquivo = ev.target.files[0];
+    if (!arquivo) return;
+    var leitor = new FileReader();
+    leitor.onload = function () {
+      var dados;
+      try {
+        dados = JSON.parse(leitor.result);
+      } catch (e) {
+        alert('Este arquivo não é um backup válido.');
+        return;
+      }
+      if (!dados || !Array.isArray(dados.encontros)) {
+        alert('Este arquivo não é um backup válido.');
+        return;
+      }
+      var ok = confirm('Isso vai substituir os dados atuais do cronograma (encontros e vitrines) pelos do arquivo importado. Deseja continuar?');
+      if (!ok) return;
+      encontros = dados.encontros;
+      salvarEncontros();
+      var vitrinesImportadas = dados.vitrinesResponsaveis || {};
+      vitrines.forEach(function (v) {
+        if (Object.prototype.hasOwnProperty.call(vitrinesImportadas, v.id)) {
+          localStorage.setItem('vitrine-resp-' + v.id, vitrinesImportadas[v.id]);
+        } else {
+          localStorage.removeItem('vitrine-resp-' + v.id);
+        }
+      });
+      renderizar();
+      renderizarVitrines();
+      alert('Backup importado com sucesso.');
+    };
+    leitor.readAsText(arquivo);
+    ev.target.value = '';
+  });
+
+  document.getElementById('btn-fechar').addEventListener('click', fecharDetalhe);
+  document.getElementById('fundo-modal').addEventListener('click', function (ev) {
+    if (ev.target === this) fecharDetalhe();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') fecharDetalhe();
+  });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+    });
+  }
+
+  renderizar();
+  renderizarVitrines();
+</script>
+
+</body>
+</html>

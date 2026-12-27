@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento 04 - Via instrutora</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .folha {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  header {
+    border-bottom: 2px solid #1f7a80;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  header .marca {
+    font-size: 13px;
+    color: #1f7a80;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    font-size: 21px;
+    margin: 2px 0 6px;
+    color: #1a1a1a;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 20px;
+    font-size: 13px;
+    color: #444;
+  }
+  .meta b { color: #1a1a1a; }
+  .campo-linha {
+    display: inline-block;
+    width: 100px;
+    border-bottom: 1px solid #555;
+    height: 13px;
+  }
+
+  .faixa-cor {
+    background: #85CED1;
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin: 8px 0;
+    text-align: center;
+  }
+  .faixa-cor .cor-nome {
+    font-size: 19px;
+    font-weight: bold;
+    color: #0c4a4d;
+    letter-spacing: 1px;
+  }
+  .faixa-cor .cor-sub {
+    font-size: 11.5px;
+    color: #0c4a4d;
+    margin-top: 2px;
+  }
+
+  .objetivo {
+    background: #eaf7f7;
+    border-left: 3px solid #1f7a80;
+    padding: 5px 9px;
+    margin: 8px 0 9px;
+    font-size: 13px;
+  }
+  .objetivo b { color: #1f7a80; }
+
+  h2.secao {
+    font-size: 14.5px;
+    color: #1f7a80;
+    border-bottom: 1px solid #bfe6e8;
+    padding-bottom: 3px;
+    margin: 9px 0 6px;
+  }
+
+  .bloco {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 2px 10px;
+    margin-bottom: 6px;
+    page-break-inside: avoid;
+  }
+  .bloco .tempo {
+    background: #1f7a80;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+    padding: 3px 4px;
+    text-align: center;
+    height: fit-content;
+  }
+  .bloco .conteudo .titulo {
+    font-weight: bold;
+    font-size: 13.5px;
+  }
+  .bloco .conteudo .desc {
+    font-size: 13px;
+    color: #333;
+  }
+  .bloco .conteudo .pergunta {
+    font-size: 12.5px;
+    color: #1f7a80;
+    font-style: italic;
+    margin-top: 1px;
+  }
+
+  table.tendencias {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  table.tendencias td {
+    border: 1px solid #d8ecec;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+  table.tendencias td.nome {
+    font-weight: bold;
+    width: 24%;
+    color: #1a1a1a;
+  }
+  table.tendencias td.frase {
+    font-style: italic;
+    color: #1f7a80;
+    width: 40%;
+  }
+  table.tendencias td.produto {
+    color: #555;
+  }
+  table.tendencias .linha-produto {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 1px solid #999;
+    height: 18px;
+  }
+
+  .cuidados {
+    background: #fbf6e8;
+    border-left: 3px solid #c9a227;
+    padding: 5px 9px;
+    margin: 8px 0 9px;
+    font-size: 12.5px;
+  }
+  .cuidados b { color: #8a6d1a; }
+
+  table.observacao {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+  table.observacao th, table.observacao td {
+    border: 1px solid #bfe6e8;
+    padding: 5px 6px;
+    text-align: left;
+  }
+  table.observacao th {
+    background: #eaf7f7;
+    color: #1f7a80;
+    font-size: 11.5px;
+  }
+  table.observacao td.linha-vazia {
+    height: 36px;
+  }
+
+  footer {
+    margin-top: 6px;
+    font-size: 10px;
+    color: #888;
+    text-align: right;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #1f7a80;
+    background: #1f7a80;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir esta folha</button>
+  </div>
+
+  <div class="folha">
+
+    <header>
+      <div class="marca">VIA INSTRUTORA</div>
+      <h1>Treinamento 04 &mdash; Aqua Splash: a cor e os aromas de 2027</h1>
+      <div class="meta">
+        <span><b>Data:</b> 18/01/2027 (segunda-feira)</span>
+        <span><b>Horário:</b> <span class="campo-linha"></span></span>
+        <span><b>Duração do treinamento:</b> 40 minutos</span>
+        <span><b>Participantes:</b> 5</span>
+        <span><b>Responsável:</b> Consultora</span>
+      </div>
+    </header>
+
+    <div class="faixa-cor">
+      <div class="cor-nome">AQUA SPLASH</div>
+      <div class="cor-sub">Cor do ano &middot; Pantone</div>
+    </div>
+
+    <div class="objetivo">
+      <b>Objetivo:</b> transformar tendência em conversa de venda, com os produtos que a loja já tem.
+    </div>
+
+    <h2 class="secao">Roteiro</h2>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">1. A cor do ano</div>
+        <div class="desc">Mostrar a cor Aqua Splash, da Pantone.</div>
+        <div class="pergunta">Pergunta para o grupo: "Que cheiro essa cor tem?"</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">8 min</div>
+      <div class="conteudo">
+        <div class="titulo">2. As tendências</div>
+        <div class="desc">Sentir um produto de cada tipo na fita olfativa, não na pele.</div>
+        <table class="tendencias">
+          <tr>
+            <td class="nome">Aquáticos</td>
+            <td class="frase">"Leve, com sensação de banho tomado"</td>
+            <td class="produto">Produto da loja: <span class="linha-produto"></span></td>
+          </tr>
+          <tr>
+            <td class="nome">Cítricos e verdes</td>
+            <td class="frase">"Fresco, com cheiro de jardim"</td>
+            <td class="produto">Produto da loja: <span class="linha-produto"></span></td>
+          </tr>
+          <tr>
+            <td class="nome">Doces sofisticados<br><span style="font-weight:normal; font-size:10.5px; color:#777;">(café, especiarias, madeiras)</span></td>
+            <td class="frase">"Doce, mas sem enjoar"</td>
+            <td class="produto">Produto da loja: <span class="linha-produto"></span></td>
+          </tr>
+          <tr>
+            <td class="nome">Especiarias frescas<br><span style="font-weight:normal; font-size:10.5px; color:#777;">(açafrão, cúrcuma)</span></td>
+            <td class="frase">"Diferente e marcante"</td>
+            <td class="produto">Produto da loja: <span class="linha-produto"></span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">12 min</div>
+      <div class="conteudo">
+        <div class="titulo">3. Dinâmica "Vitrine Aqua Splash"</div>
+        <div class="desc">As 5 montam juntas a vitrine da semana 1 e cada uma apresenta um item em uma frase.</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">4. Fechamento</div>
+        <div class="desc">Cada uma escolhe o produto que vai apresentar na semana.</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">10 min</div>
+      <div class="conteudo">
+        <div class="titulo">5. Encerramento da série: vídeo "Retratos da Real Beleza" (Dove)</div>
+        <div class="desc">1) Passar o vídeo. 2) Cada uma escreve, para a colega ao lado, uma qualidade do atendimento dela. 3) Quem quiser lê em voz alta; cada uma leva o seu bilhete.</div>
+        <div class="pergunta">Fala final: "Às vezes a colega e a cliente enxergam em você um valor que você ainda não percebeu."</div>
+        <div class="desc" style="font-size:11.5px;">Vídeo: youtube.com/watch?v=ywkoptD-Wt0 &middot; Levar papel e canetas. Testar o som antes.</div>
+      </div>
+    </div>
+
+    <div class="cuidados">
+      <b>Cuidados:</b> tendência é aposta do mercado, não certeza. Falar em "sensação de leveza e frescor", sem prometer tratar ansiedade, estresse ou sono.
+    </div>
+
+    <h2 class="secao">Quadro de observação (preencher à mão)</h2>
+    <table class="observacao">
+      <thead>
+        <tr>
+          <th style="width:26%;">Colaboradora</th>
+          <th>Produto escolhido</th>
+          <th style="width:16%;">Usou a frase?</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+      </tbody>
+    </table>
+
+    <footer>Agenda de treinamentos</footer>
+
+  </div>
+
+</body>
+</html>

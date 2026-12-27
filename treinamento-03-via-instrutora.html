@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento 03 - Via instrutora</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.34;
+  }
+  .folha {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  header {
+    border-bottom: 2px solid #2f5d3a;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+  }
+  header .marca {
+    font-size: 13px;
+    color: #2f5d3a;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    font-size: 23px;
+    margin: 2px 0 7px;
+    color: #1a1a1a;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    font-size: 14px;
+    color: #444;
+  }
+  .meta b { color: #1a1a1a; }
+  .campo-linha {
+    display: inline-block;
+    width: 110px;
+    border-bottom: 1px solid #555;
+    height: 13px;
+  }
+
+  .objetivo {
+    background: #f3f7f1;
+    border-left: 3px solid #2f5d3a;
+    padding: 5px 9px;
+    margin: 8px 0 9px;
+    font-size: 13.5px;
+  }
+  .objetivo b { color: #2f5d3a; }
+
+  h2.secao {
+    font-size: 15px;
+    color: #2f5d3a;
+    border-bottom: 1px solid #cdd9c8;
+    padding-bottom: 3px;
+    margin: 9px 0 6px;
+  }
+
+  .bloco {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 2px 10px;
+    margin-bottom: 6px;
+    page-break-inside: avoid;
+  }
+  .bloco .tempo {
+    background: #2f5d3a;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: bold;
+    border-radius: 3px;
+    padding: 3px 4px;
+    text-align: center;
+    height: fit-content;
+  }
+  .bloco .conteudo .titulo {
+    font-weight: bold;
+    font-size: 14.5px;
+  }
+  .bloco .conteudo .desc {
+    font-size: 14px;
+    color: #333;
+  }
+  .bloco .conteudo .pergunta {
+    font-size: 13.5px;
+    color: #2f5d3a;
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .bloco .conteudo .fala {
+    font-size: 13.5px;
+    color: #1a4d7a;
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .bloco .conteudo .fala b {
+    font-style: normal;
+    color: #1a4d7a;
+  }
+  .bloco .conteudo .anotar-titulo {
+    font-weight: bold;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  .linha-produto-pedido {
+    border-bottom: 1px solid #999;
+    height: 17px;
+    margin-top: 5px;
+  }
+
+  .fechamento {
+    background: #fbf6e8;
+    border-left: 3px solid #c9a227;
+    padding: 5px 9px;
+    margin: 8px 0 9px;
+    font-size: 13.5px;
+  }
+  .fechamento b { color: #8a6d1a; }
+
+  table.observacao {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  table.observacao th, table.observacao td {
+    border: 1px solid #b9c7b4;
+    padding: 6px 7px;
+    text-align: left;
+  }
+  table.observacao th {
+    background: #e9f0e6;
+    color: #2f5d3a;
+    font-size: 12.5px;
+  }
+  table.observacao td.linha-vazia {
+    height: 36px;
+  }
+
+  footer {
+    margin-top: 6px;
+    font-size: 10px;
+    color: #888;
+    text-align: right;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #2f5d3a;
+    background: #2f5d3a;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir esta folha</button>
+  </div>
+
+  <div class="folha">
+
+    <header>
+      <div class="marca">VIA INSTRUTORA</div>
+      <h1>Treinamento 03 &mdash; Ticket médio: vender melhor, sem empurrar</h1>
+      <div class="meta">
+        <span><b>Data:</b> 11/01/2027 (segunda-feira)</span>
+        <span><b>Horário:</b> <span class="campo-linha"></span></span>
+        <span><b>Duração do treinamento:</b> 30 minutos</span>
+        <span><b>Participantes:</b> 5</span>
+        <span><b>Responsável:</b> Consultora</span>
+      </div>
+    </header>
+
+    <div class="objetivo">
+      <b>Objetivo:</b> ensinar o conceito de ticket médio e como oferecer um produto complementar sem pressionar a cliente.
+    </div>
+
+    <h2 class="secao">Roteiro</h2>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">1. Retomada</div>
+        <div class="pergunta">Pergunta para o grupo: "Como foram os combinados?"</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">2. O que é ticket médio</div>
+        <div class="desc">Total vendido dividido pelo número de vendas.</div>
+        <div class="pergunta">Exemplo fictício: R$&nbsp;1.000 em 10 vendas = R$&nbsp;100.</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">3. Venda complementar</div>
+        <div class="fala"><b>Fala de apoio:</b> "Esse perfume combina com um hidratante da mesma família. Posso mostrar?"</div>
+        <div class="desc">Se a cliente disser não, respeitar.</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">10 min</div>
+      <div class="conteudo">
+        <div class="titulo">4. Dinâmica</div>
+        <div class="desc">2 duplas e 1 observadora, trocando os papéis.</div>
+        <div class="desc"><b>Papéis:</b> cliente, vendedora e observadora.</div>
+        <div class="desc"><b>Situações:</b> perfume para o dia a dia; presente; produto natural para autocuidado.</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="tempo">5 min</div>
+      <div class="conteudo">
+        <div class="titulo">5. Fechamento &mdash; inteligência comercial</div>
+        <div class="desc">Anotar o que as clientes pedem e a loja não tem.</div>
+        <div class="anotar-titulo">Produtos pedidos que a loja não tem:</div>
+        <div class="linha-produto-pedido"></div>
+        <div class="linha-produto-pedido"></div>
+        <div class="linha-produto-pedido"></div>
+      </div>
+    </div>
+
+    <div class="fechamento">
+      <b>Cuidado:</b> uma sugestão por atendimento, ligada ao que a cliente procura.
+    </div>
+
+    <h2 class="secao">Quadro de observação na semana (preencher à mão)</h2>
+    <table class="observacao">
+      <thead>
+        <tr>
+          <th style="width:24%;">Colaboradora</th>
+          <th>Ofereceu complemento?</th>
+          <th style="width:16%;">Foi natural?</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+        <tr><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td><td class="linha-vazia"></td></tr>
+      </tbody>
+    </table>
+
+    <footer>Agenda de treinamentos</footer>
+
+  </div>
+
+</body>
+</html>

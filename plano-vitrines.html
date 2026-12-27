@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Plano de vitrines</title>
+<style>
+  @page { size: A4; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.26;
+  }
+  .folha {
+    max-width: 724px;
+    margin: 0 auto;
+    padding: 4px;
+  }
+  header {
+    border-bottom: 2px solid #2f5d3a;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  header .marca {
+    font-size: 12.5px;
+    color: #2f5d3a;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    font-size: 19px;
+    margin: 1px 0 3px;
+    color: #1a1a1a;
+  }
+  header .periodo {
+    font-size: 12px;
+    color: #444;
+  }
+
+  .legenda {
+    display: flex;
+    gap: 18px;
+    font-size: 11.5px;
+    color: #444;
+    margin-bottom: 5px;
+  }
+  .legenda .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legenda .quad {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .q-cor { background: #85CED1; }
+  .q-natureza { background: #8a6d3a; }
+
+  .grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .semana {
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 8px 11px;
+    page-break-inside: avoid;
+  }
+  .semana .cabecalho-semana {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .semana .titulo-semana {
+    font-size: 15px;
+    font-weight: bold;
+  }
+  .semana .data-semana {
+    font-size: 11.5px;
+    color: #666;
+    margin-bottom: 5px;
+  }
+  .badge-modelo {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 10px;
+    color: #fff;
+  }
+  .badge-cor { background: #3a9ba0; }
+  .badge-natureza { background: #6f5a2e; }
+
+  .sketch-wrap {
+    width: 100%;
+    height: 128px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+
+  .tendencia-semana {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 4px;
+  }
+  .rotulo {
+    font-weight: bold;
+    color: #222;
+  }
+
+  .como-montar {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .como-montar .titulo-bloco {
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 1px;
+  }
+  .como-montar ol {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .como-montar li {
+    margin-bottom: 0px;
+  }
+
+  .frase-escolhida {
+    font-size: 13.5px;
+    font-style: italic;
+    background: #f3f7f1;
+    border-left: 3px solid #2f5d3a;
+    padding: 5px 8px;
+    margin-bottom: 5px;
+  }
+
+  .materiais-semana {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 5px;
+  }
+
+  .campos-semana {
+    font-size: 12.5px;
+  }
+  .linha-campo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .linha-campo .rotulo-campo {
+    white-space: nowrap;
+    font-weight: bold;
+    color: #222;
+  }
+  .campo-linha-semana {
+    flex: 1;
+    border-bottom: 1px solid #aaa;
+    height: 17px;
+  }
+
+  footer {
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: #888;
+    text-align: right;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #2f5d3a;
+    background: #2f5d3a;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir esta folha</button>
+  </div>
+
+  <div class="folha">
+
+    <header>
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1>Plano de vitrines</h1>
+      <div class="periodo">18/01/2027 a 14/02/2027 &middot; 4 semanas &middot; trocas de vitrine (não são encontros de treinamento)</div>
+    </header>
+
+    <div class="legenda">
+      <span class="chip"><span class="quad q-cor"></span> Modelo COR &mdash; fundo azul-esverdeado, poucos produtos, um em destaque</span>
+      <span class="chip"><span class="quad q-natureza"></span> Modelo NATUREZA &mdash; folhas, madeira e fibras, agrupados por aroma</span>
+    </div>
+
+    <div class="grade">
+
+      <!-- Semana 1 - Aquáticos: água e transparência -->
+      <div class="semana">
+        <div class="cabecalho-semana">
+          <span class="titulo-semana">Semana 1</span>
+          <span class="badge-modelo badge-cor">COR</span>
+        </div>
+        <div class="data-semana">18 a 24/01/2027</div>
+        <div class="sketch-wrap">
+          <svg viewBox="0 0 320 128" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="128" fill="#dff2f3"/>
+            <rect x="0" y="96" width="320" height="32" fill="#bfe6e8"/>
+            <rect x="140" y="18" width="40" height="80" rx="8" fill="#ffffff" stroke="#85CED1" stroke-width="2.5"/>
+            <path d="M144 42 Q160 50 176 42" stroke="#85CED1" stroke-width="2" fill="none"/>
+            <path d="M144 58 Q160 66 176 58" stroke="#85CED1" stroke-width="2" fill="none"/>
+            <path d="M144 74 Q160 82 176 74" stroke="#85CED1" stroke-width="2" fill="none"/>
+            <path d="M144 90 Q160 95 176 90" stroke="#85CED1" stroke-width="2" fill="none"/>
+            <circle cx="95" cy="25" r="5" fill="#85CED1"/>
+            <circle cx="110" cy="40" r="4" fill="#85CED1"/>
+            <circle cx="78" cy="46" r="3.5" fill="#85CED1"/>
+            <circle cx="225" cy="28" r="5" fill="#85CED1"/>
+            <circle cx="212" cy="43" r="4" fill="#85CED1"/>
+            <circle cx="240" cy="48" r="3.5" fill="#85CED1"/>
+            <rect x="62" y="64" width="28" height="33" rx="4" fill="#ffffff" stroke="#9fd6d9" stroke-width="2"/>
+            <rect x="230" y="67" width="26" height="30" rx="4" fill="#ffffff" stroke="#9fd6d9" stroke-width="2"/>
+            <rect x="110" y="104" width="100" height="16" rx="3" fill="#ffffff" stroke="#3a9ba0" stroke-width="2"/>
+            <line x1="122" y1="112" x2="198" y2="112" stroke="#3a9ba0" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tendencia-semana"><span class="rotulo">Tendência:</span> aquáticos &mdash; água e transparência</div>
+        <div class="como-montar">
+          <div class="titulo-bloco">Como montar:</div>
+          <ol>
+            <li>Cubra o fundo com tecido ou papel azul-esverdeado claro.</li>
+            <li>Centralize o produto em destaque sobre um pedestal transparente.</li>
+            <li>Posicione a plaquinha com a frase na frente.</li>
+          </ol>
+        </div>
+        <div class="frase-escolhida">"Leveza que refresca os sentidos"</div>
+        <div class="materiais-semana"><span class="rotulo">Materiais:</span> tecido ou papel azul-esverdeado claro; recipiente ou taça de vidro transparente com água; miçangas ou gliter azul para simular gotas; pedestal simples.</div>
+        <div class="campos-semana">
+          <div class="linha-campo"><span class="rotulo-campo">Produtos:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">Responsável:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">O que mais chamou atenção:</span><span class="campo-linha-semana"></span></div>
+        </div>
+      </div>
+
+      <!-- Semana 2 - Cítricos e verdes: folhas verdes e cítricos -->
+      <div class="semana">
+        <div class="cabecalho-semana">
+          <span class="titulo-semana">Semana 2</span>
+          <span class="badge-modelo badge-natureza">NATUREZA</span>
+        </div>
+        <div class="data-semana">25 a 31/01/2027</div>
+        <div class="sketch-wrap">
+          <svg viewBox="0 0 320 128" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="128" fill="#eef5e3"/>
+            <rect x="0" y="98" width="320" height="30" fill="#8a6d3a"/>
+            <rect x="140" y="20" width="36" height="78" rx="6" fill="#ffffff" stroke="#639922" stroke-width="2.5"/>
+            <ellipse cx="105" cy="42" rx="20" ry="11" fill="#7a9b5a" transform="rotate(-20 105 42)"/>
+            <ellipse cx="218" cy="38" rx="20" ry="11" fill="#7a9b5a" transform="rotate(20 218 38)"/>
+            <ellipse cx="90" cy="68" rx="14" ry="8" fill="#9bbf6b" transform="rotate(-10 90 68)"/>
+            <ellipse cx="232" cy="65" rx="14" ry="8" fill="#9bbf6b" transform="rotate(10 232 65)"/>
+            <circle cx="85" cy="85" r="14" fill="#f0a93a"/>
+            <line x1="85" y1="75" x2="85" y2="95" stroke="#fff" stroke-width="1.5"/>
+            <line x1="75" y1="85" x2="95" y2="85" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="240" cy="82" r="13" fill="#e8d84a"/>
+            <line x1="240" y1="73" x2="240" y2="91" stroke="#fff" stroke-width="1.5"/>
+            <line x1="231" y1="82" x2="249" y2="82" stroke="#fff" stroke-width="1.5"/>
+            <rect x="110" y="104" width="100" height="16" rx="3" fill="#ffffff" stroke="#6f5a2e" stroke-width="2"/>
+            <line x1="122" y1="112" x2="198" y2="112" stroke="#6f5a2e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tendencia-semana"><span class="rotulo">Tendência:</span> cítricos e verdes &mdash; folhas e frutas cítricas</div>
+        <div class="como-montar">
+          <div class="titulo-bloco">Como montar:</div>
+          <ol>
+            <li>Monte a base com folhas e fibras naturais.</li>
+            <li>Agrupe os produtos por aroma ao redor do centro.</li>
+            <li>Finalize com a plaquinha entre os produtos.</li>
+          </ol>
+        </div>
+        <div class="frase-escolhida">"Um jardim de aromas para você"</div>
+        <div class="materiais-semana"><span class="rotulo">Materiais:</span> folhas verdes artificiais ou naturais; fatias secas (ou impressas) de laranja e limão; fibra natural (juta ou sisal); pedras pequenas.</div>
+        <div class="campos-semana">
+          <div class="linha-campo"><span class="rotulo-campo">Produtos:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">Responsável:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">O que mais chamou atenção:</span><span class="campo-linha-semana"></span></div>
+        </div>
+      </div>
+
+      <!-- Semana 3 - Doces sofisticados: café e baunilha com detalhe azul-esverdeado -->
+      <div class="semana">
+        <div class="cabecalho-semana">
+          <span class="titulo-semana">Semana 3</span>
+          <span class="badge-modelo badge-cor">COR</span>
+        </div>
+        <div class="data-semana">01 a 07/02/2027</div>
+        <div class="sketch-wrap">
+          <svg viewBox="0 0 320 128" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="128" fill="#f1e7da"/>
+            <rect x="0" y="96" width="320" height="32" fill="#e3d2bb"/>
+            <rect x="140" y="18" width="40" height="80" rx="8" fill="#ffffff" stroke="#8a6d3a" stroke-width="2.5"/>
+            <rect x="156" y="13" width="4" height="50" fill="#85CED1"/>
+            <ellipse cx="98" cy="48" rx="8" ry="5.5" fill="#5c4326"/>
+            <ellipse cx="112" cy="64" rx="8" ry="5.5" fill="#5c4326"/>
+            <ellipse cx="90" cy="71" rx="8" ry="5.5" fill="#5c4326"/>
+            <ellipse cx="106" cy="80" rx="8" ry="5.5" fill="#5c4326"/>
+            <rect x="214" y="42" width="9" height="38" rx="4.5" fill="#d9c08a"/>
+            <rect x="230" y="48" width="9" height="32" rx="4.5" fill="#d9c08a"/>
+            <rect x="110" y="104" width="100" height="16" rx="3" fill="#ffffff" stroke="#85CED1" stroke-width="2.5"/>
+            <line x1="122" y1="112" x2="198" y2="112" stroke="#3a9ba0" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tendencia-semana"><span class="rotulo">Tendência:</span> doces sofisticados &mdash; café e baunilha</div>
+        <div class="como-montar">
+          <div class="titulo-bloco">Como montar:</div>
+          <ol>
+            <li>Cubra o fundo com tecido claro em tom creme ou marrom claro.</li>
+            <li>Centralize o produto em destaque com um detalhe azul-esverdeado (fita ou fundo).</li>
+            <li>Posicione a plaquinha com a frase na frente.</li>
+          </ol>
+        </div>
+        <div class="frase-escolhida">"Doçura sofisticada em cada detalhe"</div>
+        <div class="materiais-semana"><span class="rotulo">Materiais:</span> tecido ou papel liso creme ou marrom claro; grãos de café decorativos; raminho de baunilha ou canela como apoio; fita fina azul-esverdeada como detalhe.</div>
+        <div class="campos-semana">
+          <div class="linha-campo"><span class="rotulo-campo">Produtos:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">Responsável:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">O que mais chamou atenção:</span><span class="campo-linha-semana"></span></div>
+        </div>
+      </div>
+
+      <!-- Semana 4 - Especiarias frescas: canela, cúrcuma (em pote fechado) e madeira -->
+      <div class="semana">
+        <div class="cabecalho-semana">
+          <span class="titulo-semana">Semana 4</span>
+          <span class="badge-modelo badge-natureza">NATUREZA</span>
+        </div>
+        <div class="data-semana">08 a 14/02/2027</div>
+        <div class="sketch-wrap">
+          <svg viewBox="0 0 320 128" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="128" fill="#f1ede1"/>
+            <rect x="0" y="98" width="320" height="30" fill="#8a6d3a"/>
+            <rect x="140" y="20" width="36" height="78" rx="6" fill="#ffffff" stroke="#6f5a2e" stroke-width="2.5"/>
+            <rect x="92" y="44" width="9" height="40" rx="4.5" fill="#a9693a" transform="rotate(-8 96.5 64)"/>
+            <rect x="110" y="40" width="9" height="40" rx="4.5" fill="#a9693a" transform="rotate(8 114.5 60)"/>
+            <rect x="212" y="56" width="34" height="32" rx="5" fill="#e8921f" stroke="#6f5a2e" stroke-width="2"/>
+            <rect x="207" y="46" width="44" height="14" rx="4" fill="#6f5a2e"/>
+            <circle cx="229" cy="44" r="4" fill="#6f5a2e"/>
+            <rect x="219" y="72" width="20" height="4" rx="2" fill="#ffffff" opacity="0.6"/>
+            <rect x="110" y="104" width="100" height="16" rx="3" fill="#ffffff" stroke="#6f5a2e" stroke-width="2"/>
+            <line x1="122" y1="112" x2="198" y2="112" stroke="#6f5a2e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tendencia-semana"><span class="rotulo">Tendência:</span> especiarias frescas &mdash; canela, cúrcuma e madeira</div>
+        <div class="como-montar">
+          <div class="titulo-bloco">Como montar:</div>
+          <ol>
+            <li>Monte a base com pedaços de madeira e fibras naturais.</li>
+            <li>Agrupe os produtos por aroma ao redor do centro.</li>
+            <li>Finalize com a plaquinha entre os produtos.</li>
+          </ol>
+        </div>
+        <div class="frase-escolhida">"Aromas marcantes da natureza"</div>
+        <div class="materiais-semana"><span class="rotulo">Materiais:</span> paus de canela; cúrcuma em pote fechado (evita manchar); pedaços de madeira; fibra natural (juta ou sisal).</div>
+        <div class="campos-semana">
+          <div class="linha-campo"><span class="rotulo-campo">Produtos:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">Responsável:</span><span class="campo-linha-semana"></span></div>
+          <div class="linha-campo"><span class="rotulo-campo">O que mais chamou atenção:</span><span class="campo-linha-semana"></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>Agenda de treinamentos</footer>
+
+  </div>
+
+</body>
+</html>

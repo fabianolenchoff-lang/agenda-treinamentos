@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Relatório de visita</title>
+<style>
+  @page { size: A4; margin: 11mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.32;
+  }
+  .folha {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  header {
+    border-bottom: 2px solid #2f5d3a;
+    padding-bottom: 7px;
+    margin-bottom: 12px;
+  }
+  header .marca {
+    font-size: 13px;
+    color: #2f5d3a;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    font-size: 23px;
+    margin: 2px 0 2px;
+    color: #1a1a1a;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+  }
+  .meta .campo {
+    font-size: 14.5px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .meta .campo b { white-space: nowrap; }
+  .meta .linha-campo {
+    border-bottom: 1px solid #777;
+    flex: 1;
+    min-width: 90px;
+    height: 19px;
+  }
+  .meta .campo.tema { flex-basis: 100%; }
+
+  h2.secao {
+    font-size: 14.5px;
+    color: #2f5d3a;
+    border-bottom: 1px solid #cdd9c8;
+    padding-bottom: 3px;
+    margin: 0 0 6px;
+  }
+
+  .bloco-texto {
+    margin-bottom: 14px;
+  }
+  .linha-escrita {
+    border-bottom: 1px solid #aaa;
+    height: 20px;
+    margin-bottom: 5px;
+  }
+
+  .duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .presentes-linhas {
+    margin-bottom: 14px;
+  }
+  .presentes-linhas .linha-presente {
+    font-size: 14px;
+    border-bottom: 1px solid #aaa;
+    height: 24px;
+    margin-bottom: 6px;
+  }
+
+  .assinaturas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 34px;
+  }
+  .assinaturas .linha-assinatura {
+    border-bottom: 1px solid #555;
+    height: 44px;
+  }
+  .assinaturas .rotulo-assinatura {
+    font-size: 12.5px;
+    color: #555;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  footer {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #888;
+    text-align: right;
+  }
+
+  .botao-imprimir {
+    display: block;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+  .botao-imprimir button {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid #2f5d3a;
+    background: #2f5d3a;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media print {
+    .botao-imprimir { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="botao-imprimir">
+    <button onclick="window.print()">Imprimir esta folha</button>
+  </div>
+
+  <div class="folha">
+
+    <header>
+      <div class="marca">AGENDA DE TREINAMENTOS</div>
+      <h1>Relatório de visita</h1>
+    </header>
+
+    <div class="meta">
+      <div class="campo"><b>Data:</b><span class="linha-campo"></span></div>
+      <div class="campo"><b>Horário:</b><span class="linha-campo"></span></div>
+      <div class="campo tema"><b>Tema:</b><span class="linha-campo"></span></div>
+    </div>
+
+    <h2 class="secao">Presentes</h2>
+    <div class="presentes-linhas">
+      <div class="linha-presente"></div>
+      <div class="linha-presente"></div>
+      <div class="linha-presente"></div>
+      <div class="linha-presente"></div>
+      <div class="linha-presente"></div>
+    </div>
+
+    <div class="bloco-texto">
+      <h2 class="secao">O que foi feito</h2>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+    </div>
+
+    <div class="duas-colunas">
+      <div class="bloco-texto">
+        <h2 class="secao">Pontos positivos</h2>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+      <div class="bloco-texto">
+        <h2 class="secao">Dificuldades</h2>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+        <div class="linha-escrita"></div>
+      </div>
+    </div>
+
+    <div class="bloco-texto">
+      <h2 class="secao">Combinados</h2>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+    </div>
+
+    <div class="bloco-texto">
+      <h2 class="secao">Próximos passos</h2>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+      <div class="linha-escrita"></div>
+    </div>
+
+    <div class="assinaturas">
+      <div>
+        <div class="linha-assinatura"></div>
+        <div class="rotulo-assinatura">Assinatura da consultora</div>
+      </div>
+      <div>
+        <div class="linha-assinatura"></div>
+        <div class="rotulo-assinatura">Assinatura da responsável da loja</div>
+      </div>
+    </div>
+
+    <footer>Agenda de treinamentos</footer>
+
+  </div>
+
+</body>
+</html>
